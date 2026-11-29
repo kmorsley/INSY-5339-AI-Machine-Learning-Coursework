@@ -1,0 +1,117 @@
+
+PART 1 - FIRST FIVE ROWS
+ Customer_ID Region Preferred_Channel  Age  Annual_Income_K  Credit_Score  Digital_Engagement_Score  Monthly_Spend  Account_Tenure_Years  Prior_Product_Count  Premium_Service_Adopted
+   CUST0001   West               Web   47             88.9           731                      62.5          514.4                   4.8                    3                        0
+   CUST0002  North               Web   37             66.2           714                      35.4          458.4                  10.6                    5                        1
+   CUST0003   East             Email   53             52.4           682                      56.3          368.2                  11.6                    2                        0
+   CUST0004  South            Mobile   27            108.6           799                      53.6          481.4                   7.8                    2                        1
+   CUST0005  South            Mobile   58             76.5           840                      69.4          606.3                   2.2                    4                        0
+
+DATASET SHAPE: (720, 11)
+
+COLUMN NAMES: ['Customer_ID', 'Region', 'Preferred_Channel', 'Age', 'Annual_Income_K', 'Credit_Score', 'Digital_Engagement_Score', 'Monthly_Spend', 'Account_Tenure_Years', 'Prior_Product_Count', 'Premium_Service_Adopted']
+
+DATA TYPES
+ Customer_ID                  object
+Region                       object
+Preferred_Channel            object
+Age                           int64
+Annual_Income_K             float64
+Credit_Score                  int64
+Digital_Engagement_Score    float64
+Monthly_Spend               float64
+Account_Tenure_Years        float64
+Prior_Product_Count           int64
+Premium_Service_Adopted       int64
+
+MISSING VALUES
+ Customer_ID                 0
+Region                      0
+Preferred_Channel           0
+Age                         0
+Annual_Income_K             0
+Credit_Score                0
+Digital_Engagement_Score    0
+Monthly_Spend               0
+Account_Tenure_Years        0
+Prior_Product_Count         0
+Premium_Service_Adopted     0
+
+CLASS COUNTS AND PERCENTAGES
+                          Count    Percent
+Premium_Service_Adopted                  
+0                          341  47.361111
+1                          379  52.638889
+
+DESCRIPTIVE STATISTICS
+               Age  Annual_Income_K  Credit_Score  Digital_Engagement_Score  Monthly_Spend  Account_Tenure_Years  Prior_Product_Count
+count  720.000000       720.000000    720.000000                720.000000     720.000000            720.000000           720.000000
+mean    41.786111        77.839028    692.433333                 56.331250     437.159583              6.379306             3.029167
+std     10.116915        25.283929     58.263308                 21.175888     176.833751              3.792677             1.513218
+min     19.000000        25.000000    520.000000                  5.000000      60.000000              0.300000             0.000000
+25%     35.000000        60.700000    653.000000                 42.475000     315.950000              3.500000             2.000000
+50%     42.000000        77.600000    692.000000                 55.700000     440.000000              6.300000             3.000000
+75%     48.000000        94.025000    729.000000                 69.925000     557.675000              8.900000             4.000000
+max     72.000000       145.400000    840.000000                100.000000     911.700000             19.600000             7.000000
+
+TRAIN SIZE: 576 TEST SIZE: 144
+
+PART 3 - SCALING CHECK
+                Predictor  Original_Training_Mean  Original_Training_Std_Population  Standardized_Training_Mean  Standardized_Training_Std_Population
+                     Age               41.746528                         10.236186               -7.555684e-17                                   1.0
+         Annual_Income_K               78.155208                         25.187052                5.304399e-16                                   1.0
+            Credit_Score              691.458333                         58.188436               -6.476301e-16                                   1.0
+Digital_Engagement_Score               56.532986                         21.075954               -1.541976e-16                                   1.0
+           Monthly_Spend              433.810937                        177.195701                1.927471e-16                                   1.0
+    Account_Tenure_Years                6.393750                          3.901998               -1.719304e-16                                   1.0
+     Prior_Product_Count                3.045139                          1.533665                6.167906e-17                                   1.0
+
+PART 4 - LINEAR BASELINE
+ {'Accuracy': 0.6180555555555556, 'Precision': 0.6206896551724138, 'Recall': 0.7105263157894737, 'F1_Score': 0.6625766871165644, 'ROC_AUC': 0.6991099071207431, 'Support_Vectors_Class_0': 252, 'Support_Vectors_Class_1': 255, 'Total_Support_Vectors': 507}
+
+PART 5 - C COMPARISON
+     C  Training_Accuracy  Testing_Accuracy  Testing_F1_Score  Total_Support_Vectors
+  0.1           0.578125          0.604167          0.650307                    511
+  1.0           0.576389          0.618056          0.662577                    507
+ 10.0           0.579861          0.625000          0.670732                    506
+100.0           0.579861          0.618056          0.666667                    506
+
+PART 6 - KERNEL COMPARISON
+ Kernel  Accuracy  Precision   Recall  F1_Score  ROC_AUC  Total_Support_Vectors
+Linear  0.618056   0.620690 0.710526  0.662577 0.699110                    507
+   RBF  0.743056   0.740741 0.789474  0.764331 0.842299                    397
+Test F1 comparison: RBF
+Interpretation: RBF performs better on test F1, suggesting that a nonlinear boundary may help.
+
+PART 7 - GAMMA COMPARISON
+  Gamma  Training_Accuracy  Testing_Accuracy  Testing_F1_Score  Total_Support_Vectors
+  0.01           0.647569          0.680556          0.712500                    525
+  0.10           0.833333          0.736111          0.756410                    395
+  1.00           0.991319          0.701389          0.757062                    562
+ 10.00           1.000000          0.527778          0.690909                    576
+
+PART 8 - BEST CV PARAMETERS: {'svc__C': 100, 'svc__gamma': 0.01, 'svc__kernel': 'rbf'}
+BEST CV MEAN F1: 0.7754364037955369
+
+PART 9 - FINAL TEST METRICS
+ {'Accuracy': 0.7569444444444444, 'Precision': 0.7733333333333333, 'Recall': 0.7631578947368421, 'F1_Score': 0.7682119205298014, 'ROC_AUC': 0.8562306501547987, 'Best_C': 100, 'Best_Gamma': 0.01, 'CV_Mean_F1': np.float64(0.7754364037955369)}
+
+CONFUSION MATRIX
+               Predicted_0  Predicted_1
+Actual_Class                          
+Actual_0               51           17
+Actual_1               18           58
+
+PART 10 - SUPPORT VECTORS
+  Class_0_Support_Vectors  Class_1_Support_Vectors  Total_Support_Vectors
+                     165                      167                    332
+Support vectors are the training observations with nonzero influence on the SVM margin.
+They most directly determine the separating decision boundary.
+
+PART 11 - NEW CUSTOMER PREDICTIONS
+ Scenario  Age  Annual_Income_K  Credit_Score  Digital_Engagement_Score  Monthly_Spend  Account_Tenure_Years  Prior_Product_Count  Predicted_Class  Probability_Adopt                                         Business_Recommendation
+       A   29               48           650                        82            310                   2.0                    2                1           0.709694   High-priority targeting: offer personalized premium outreach.
+       B   44              102           735                        74            690                   8.5                    5                1           0.757099   High-priority targeting: offer personalized premium outreach.
+       C   57               79           705                        28            350                  14.0                    3                1           0.557448 Regular targeting: share benefits and assess customer interest.
+
+All requested numerical and chart outputs saved to: /mnt/data/Homework11

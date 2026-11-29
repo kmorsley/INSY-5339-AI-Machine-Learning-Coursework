@@ -1,0 +1,4 @@
+Scenario,Age,Annual_Income_K,Credit_Score,Digital_Engagement_Score,Monthly_Spend,Account_Tenure_Years,Prior_Product_Count,Predicted_Class,Probability_Adopt,Business_Recommendation
+A,29,48,650,82,310,2.00000000,2,1,0.70969447,High-priority targeting: offer personalized premium outreach.
+B,44,102,735,74,690,8.50000000,5,1,0.75709862,High-priority targeting: offer personalized premium outreach.
+C,57,79,705,28,350,14.00000000,3,1,0.55744842,Regular targeting: share benefits and assess customer interest.

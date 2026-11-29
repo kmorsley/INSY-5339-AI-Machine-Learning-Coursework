@@ -1,0 +1,2 @@
+Accuracy,Precision,Recall,F1_Score,ROC_AUC,Support_Vectors_Class_0,Support_Vectors_Class_1,Total_Support_Vectors
+0.61805556,0.62068966,0.71052632,0.66257669,0.69910991,252,255,507
