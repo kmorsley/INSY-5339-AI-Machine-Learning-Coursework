@@ -1,4 +1,4 @@
-Support Vector Machines
+Support Vector Machines (SVM)
 INSY 5339: Introduction to AI for Business
 
 Submission package
