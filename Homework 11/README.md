@@ -1,4 +1,4 @@
-Homework 11: Support Vector Machines
+Support Vector Machines
 INSY 5339: Introduction to AI for Business
 
 Submission package
